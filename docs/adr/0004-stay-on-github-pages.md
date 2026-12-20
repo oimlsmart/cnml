@@ -2,6 +2,8 @@
 
 ## Status
 
+Superseded by [ADR-0009](0009-cloudflare-pages-estate-migration.md) (2026-12-20).
+
 Accepted (2026-08-06).
 
 Supersedes [ADR-0002](0002-cloudflare-pages-for-static-site.md).
