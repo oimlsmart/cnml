@@ -2,13 +2,17 @@
  * Post-quantum cryptography support via @noble/post-quantum.
  *
  * Implements ML-DSA-65 (NIST FIPS 204, formerly CRYSTALS-Dilithium)
- * for future-proof hybrid signatures.
+ * for post-quantum hybrid signatures.
  *
- * ML-DSA-65 provides ~128-bit post-quantum security (equivalent to
- * AES-128). Signatures are ~3300 bytes. Public keys are ~1952 bytes.
+ * ML-DSA-65 is a NIST security category 3 parameter set (roughly
+ * 192-bit classical equivalent). Signatures are about 3309 bytes and
+ * public keys about 1952 bytes.
  *
- * This module is Phase 2 preparation. The infrastructure supports PQC,
- * but production signing waits for the PQC transition plan.
+ * This module prepares the hybrid sign and verify helpers for the
+ * CNML PQ profile v2 (ADR-0008). Signature verification requires both
+ * the classical and the post-quantum component (AND semantics, no
+ * silent downgrade). ML-KEM is a key-encapsulation mechanism and is
+ * not used for signatures.
  */
 
 import { ml_dsa65 } from "@noble/post-quantum/ml-dsa.js";
@@ -67,9 +71,10 @@ export function mlDsaPublicKeyFromBase64(b64: string): Uint8Array {
  * Hybrid sign: sign the same message with BOTH a classical algorithm
  * (Ed25519/ECDSA) AND ML-DSA-65. Returns both signatures.
  *
- * The classical signature provides current compatibility; the ML-DSA
- * signature provides post-quantum security. Verifiers accept if EITHER
- * passes (graceful degradation for clients without PQC support).
+ * Both components are required by CNML PQ profile v2. The classical
+ * signature provides current interoperability; the ML-DSA signature
+ * provides post-quantum security. A verifier accepts the signature
+ * only when both components verify.
  */
 export async function hybridSign(
   message: Uint8Array,
@@ -85,7 +90,9 @@ export async function hybridSign(
 }
 
 /**
- * Hybrid verify: check at least one signature is valid.
+ * Hybrid verify: require BOTH the classical and the post-quantum
+ * component to verify (AND semantics). A missing or invalid PQC
+ * component rejects the signature; there is no silent downgrade.
  */
 export async function hybridVerify(
   message: Uint8Array,
@@ -99,6 +106,6 @@ export async function hybridVerify(
   return {
     classical,
     pqc,
-    accepted: classical || pqc,
+    accepted: classical && pqc,
   };
 }

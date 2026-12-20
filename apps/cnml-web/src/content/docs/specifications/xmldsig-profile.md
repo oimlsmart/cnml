@@ -27,6 +27,8 @@ For post-quantum readiness, CNML supports composite signatures
 combining Ed25519 with ML-DSA-65 (NIST FIPS 204). A composite
 signature requires both components to validate.
 
+The post-quantum profile v2 is specified in the [post-quantum profile](pqc-profile) and ADR-0008. It adds RSA-4096/SHA-512 + ML-DSA-65 dual signatures for standard certificates, ML-DSA-87 with Ed448-class composite signatures for long-lived roots, and SLH-DSA-SHAKE-256s as a root backup option. Every dual or composite signature requires both components to verify. ML-KEM-768 and ML-KEM-1024 are key-encapsulation mechanisms used for transport and are not signature methods.
+
 ## Reference transform
 
 The Reference uses two transforms:

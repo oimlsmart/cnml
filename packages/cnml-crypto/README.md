@@ -44,8 +44,9 @@ import { compositeSign, compositeVerify } from "@oimlsmart/cnml-crypto";
 ```
 
 Composite signatures combine Ed25519 (classical) with ML-DSA-65
-(post-quantum) using AND semantics. A verifier can validate either
-signature independently.
+(post-quantum) using AND semantics. The verifier checks both components
+and rejects the signature if either component fails. The full profile is
+specified in ADR-0008 and the post-quantum profile documentation.
 
 ## SMI twin client
 

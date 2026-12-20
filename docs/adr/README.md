@@ -16,6 +16,7 @@ but the context, the alternatives, and the consequences.
 | [0005](0005-federated-transparency-logs.md) | Federated transparency logs with cross-anchoring | Accepted |
 | [0006](0006-cnml-smi-boundary.md) | CNML and SMI responsibility boundary | Accepted |
 | [0007](0007-npm-namespace-oimlsmart.md) | npm namespace `@oimlsmart` | Accepted |
+| [0008](0008-pqc-profile-v2.md) | Post-quantum profile v2 based on the RNP model | Accepted |
 
 ## Format
 

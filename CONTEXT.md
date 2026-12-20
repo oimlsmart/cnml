@@ -49,6 +49,10 @@ about names live in `docs/adr/`.
   fields for a single OIML Recommendation.
 - **Composite signature** — an Ed25519 + ML-DSA-65 signature pair
   with AND semantics. Provides post-quantum defense.
+- **PQ profile v2** — the post-quantum profile defined in ADR-0008:
+  dual classical and post-quantum signatures with AND semantics,
+  ML-DSA-65 for standard certificates, ML-DSA-87 for long-lived roots,
+  SLH-DSA as a backup option, and ML-KEM for key establishment only.
 - **Scope extension** — the X.509 v3 extension that binds an IA to
   its DoMC scope.
 - **Transparency log** — the Merkle log that records every issued

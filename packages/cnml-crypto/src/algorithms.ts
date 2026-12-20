@@ -15,12 +15,19 @@
 
 export type AlgorithmStatus = "active" | "deprecated" | "retired";
 export type AlgorithmFamily = "classical" | "post-quantum" | "composite" | "hash";
+export type AlgorithmPrimitive = "signature" | "kem" | "hash";
 
 export interface AlgorithmEntry {
   id: string;
   family: AlgorithmFamily;
   status: AlgorithmStatus;
   reference?: string;
+  /** Primitive type. Derived from family when absent. */
+  primitive?: AlgorithmPrimitive;
+  /** Classical security level in bits where the parameters fix it. */
+  classicalSecurityLevel?: number;
+  /** NIST PQC security category (1, 3 or 5); 0 for classical algorithms. */
+  quantumSecurityLevel?: number;
   /** XMLDSig SignatureMethod URIs that map to this algorithm. */
   signatureMethodUris?: readonly string[];
   /** When set: the scheduled deprecation / retirement date (ISO-8601). */
@@ -42,14 +49,17 @@ export interface AlgorithmRegistry {
 export const ALGORITHMS_WELL_KNOWN_URL = "/.well-known/cnml/algorithms.json";
 
 export const DEFAULT_ALGORITHM_REGISTRY: AlgorithmRegistry = {
-  version: 1,
-  published: "2026-08-16",
+  version: 2,
+  published: "2026-12-20",
   algorithms: [
     {
       id: "ecdsa-p256",
       family: "classical",
+      primitive: "signature",
       status: "active",
       reference: "FIPS 186-4",
+      classicalSecurityLevel: 128,
+      quantumSecurityLevel: 0,
       signatureMethodUris: [
         "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256",
       ],
@@ -57,31 +67,108 @@ export const DEFAULT_ALGORITHM_REGISTRY: AlgorithmRegistry = {
     {
       id: "ed25519",
       family: "classical",
+      primitive: "signature",
       status: "active",
       reference: "RFC 8032",
+      classicalSecurityLevel: 128,
+      quantumSecurityLevel: 0,
       signatureMethodUris: [
         "http://www.w3.org/2021/04/xmldsig#ed25519",
         "urn:ietf:params:xml:ns:cite:ed25519",
       ],
     },
     {
+      id: "rsa-4096-sha512",
+      family: "classical",
+      primitive: "signature",
+      status: "active",
+      reference: "RFC 8017",
+    },
+    {
+      id: "ecdsa-p384-sha512",
+      family: "classical",
+      primitive: "signature",
+      status: "active",
+      reference: "FIPS 186-4",
+    },
+    {
       id: "ml-dsa-65",
       family: "post-quantum",
+      primitive: "signature",
       status: "active",
       reference: "FIPS 204",
+      quantumSecurityLevel: 3,
       signatureMethodUris: [
         "http://www.w3.org/2007/05/xmldsig-more#ml-dsa-65",
       ],
     },
     {
+      id: "ml-dsa-87",
+      family: "post-quantum",
+      primitive: "signature",
+      status: "active",
+      reference: "FIPS 204",
+      quantumSecurityLevel: 5,
+    },
+    {
+      id: "slh-dsa-shake-256s",
+      family: "post-quantum",
+      primitive: "signature",
+      status: "active",
+      reference: "FIPS 205",
+      quantumSecurityLevel: 5,
+    },
+    {
       id: "composite-ed25519-ml-dsa-65",
       family: "composite",
+      primitive: "signature",
       status: "active",
-      reference: "IETF LAMPS composite signatures (draft)",
+      reference: "IETF LAMPS composite signatures (draft); FIPS 204 + RFC 8032",
+      quantumSecurityLevel: 3,
+    },
+    {
+      id: "composite-ml-dsa-65-rsa-4096",
+      family: "composite",
+      primitive: "signature",
+      status: "active",
+      reference: "IETF LAMPS composite signatures (draft); FIPS 204 + RFC 8017",
+      quantumSecurityLevel: 3,
+    },
+    {
+      id: "composite-ml-dsa-87-ed448",
+      family: "composite",
+      primitive: "signature",
+      status: "active",
+      reference: "IETF LAMPS composite signatures (draft); FIPS 204 + RFC 8032",
+      quantumSecurityLevel: 5,
+    },
+    {
+      id: "ml-kem-768",
+      family: "post-quantum",
+      primitive: "kem",
+      status: "active",
+      reference: "FIPS 203",
+      quantumSecurityLevel: 3,
+    },
+    {
+      id: "ml-kem-1024",
+      family: "post-quantum",
+      primitive: "kem",
+      status: "active",
+      reference: "FIPS 203",
+      quantumSecurityLevel: 5,
     },
     {
       id: "sha256",
       family: "hash",
+      primitive: "hash",
+      status: "active",
+      reference: "FIPS 180-4",
+    },
+    {
+      id: "sha512",
+      family: "hash",
+      primitive: "hash",
       status: "active",
       reference: "FIPS 180-4",
     },

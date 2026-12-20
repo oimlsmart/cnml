@@ -141,6 +141,8 @@ The root and IA tiers use threshold signing (FROST-style protocols) and threshol
 
 ECDSA-P256 is the default classical algorithm. CNML ships composite signatures combining Ed25519 (classical) with ML-DSA-65 (post-quantum, NIST FIPS 204) for forward-secure issuance. A composite signature is valid only when both components verify, so an attacker must break both algorithms to forge a signature. The composite encoding is two base64 values joined by a period, embedded in the certificate's `ds:SignatureValue`. The verifier decodes and verifies each component independently.
 
+CNML post-quantum profile v2 (ADR-0008) follows the RNP post-quantum model. Standard certificates carry dual RSA-4096/SHA-512 and ML-DSA-65 signatures. Long-lived roots use ML-DSA-87 with an Ed448-class composite, with SLH-DSA-SHAKE-256s evaluated for root backup. ML-KEM-768 and ML-KEM-1024 are key-encapsulation mechanisms for transport and key establishment, never certificate signatures. Every dual or composite signature requires both components to verify. The capability registry, capability report and CycloneDX CBOM are published under `/.well-known/cnml/`; the [post-quantum profile](/docs/specifications/pqc-profile) documents the rules and references.
+
 ### Hardware-backed keys
 
 All three signing tiers (BIML Root, IA intermediate, signer) accept any PKCS#11-compatible hardware device. The technical interface is uniform: the device exposes PKCS#11, the CA server's KeyProvider dispatch calls through PKCS#11, and the private key is generated on the device and never leaves it. The choice of device at each tier is a deployment policy driven by capacity and certification requirements, not a software constraint.

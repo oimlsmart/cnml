@@ -66,9 +66,14 @@ import {
 test("registryString is the canonical signed form", () => {
   assert.equal(
     registryString(DEFAULT_ALGORITHM_REGISTRY),
-    registryString(defaultRegistryJson as unknown as AlgorithmRegistry),
+    "CNML-ALG-REGISTRY-v1|2|2026-12-20|" +
+      "ecdsa-p256:active;ed25519:active;rsa-4096-sha512:active;" +
+      "ecdsa-p384-sha512:active;ml-dsa-65:active;ml-dsa-87:active;" +
+      "slh-dsa-shake-256s:active;composite-ed25519-ml-dsa-65:active;" +
+      "composite-ml-dsa-65-rsa-4096:active;composite-ml-dsa-87-ed448:active;" +
+      "ml-kem-768:active;ml-kem-1024:active;sha256:active;sha512:active",
   );
-  assert.match(registryString(DEFAULT_ALGORITHM_REGISTRY), /^CNML-ALG-REGISTRY-v1\|1\|/);
+  assert.match(registryString(DEFAULT_ALGORITHM_REGISTRY), /^CNML-ALG-REGISTRY-v1\|2\|/);
 });
 
 test("a signed registry verifies (Ruby-signed fixture)", async () => {
