@@ -1,0 +1,525 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:fddc0db2-f32b-808b-9485-13deb90e2dc3",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "library",
+      "bom-ref": "cnml-crypto@0.1.0",
+      "name": "cnml-crypto",
+      "version": "0.1.0",
+      "description": "CNML cryptographic profile and algorithm capability inventory.",
+      "properties": [
+        {
+          "name": "cnml:pqc-profile",
+          "value": "CNML-PQ-v2"
+        },
+        {
+          "name": "cnml:algorithm-registry-version",
+          "value": "2"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "cnml-alg:ecdsa-p256",
+      "name": "ecdsa-p256",
+      "properties": [
+        {
+          "name": "cnml:algorithm-family",
+          "value": "classical"
+        },
+        {
+          "name": "cnml:status",
+          "value": "active"
+        },
+        {
+          "name": "cnml:pqc-profile",
+          "value": "CNML-PQ-v2"
+        },
+        {
+          "name": "cnml:reference",
+          "value": "FIPS 186-4"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0,
+          "classicalSecurityLevel": 128
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "cnml-alg:ed25519",
+      "name": "ed25519",
+      "properties": [
+        {
+          "name": "cnml:algorithm-family",
+          "value": "classical"
+        },
+        {
+          "name": "cnml:status",
+          "value": "active"
+        },
+        {
+          "name": "cnml:pqc-profile",
+          "value": "CNML-PQ-v2"
+        },
+        {
+          "name": "cnml:reference",
+          "value": "RFC 8032"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0,
+          "classicalSecurityLevel": 128
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "cnml-alg:rsa-4096-sha512",
+      "name": "rsa-4096-sha512",
+      "properties": [
+        {
+          "name": "cnml:algorithm-family",
+          "value": "classical"
+        },
+        {
+          "name": "cnml:status",
+          "value": "active"
+        },
+        {
+          "name": "cnml:pqc-profile",
+          "value": "CNML-PQ-v2"
+        },
+        {
+          "name": "cnml:reference",
+          "value": "RFC 8017"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "cnml-alg:ecdsa-p384-sha512",
+      "name": "ecdsa-p384-sha512",
+      "properties": [
+        {
+          "name": "cnml:algorithm-family",
+          "value": "classical"
+        },
+        {
+          "name": "cnml:status",
+          "value": "active"
+        },
+        {
+          "name": "cnml:pqc-profile",
+          "value": "CNML-PQ-v2"
+        },
+        {
+          "name": "cnml:reference",
+          "value": "FIPS 186-4"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "cnml-alg:ml-dsa-65",
+      "name": "ml-dsa-65",
+      "properties": [
+        {
+          "name": "cnml:algorithm-family",
+          "value": "post-quantum"
+        },
+        {
+          "name": "cnml:status",
+          "value": "active"
+        },
+        {
+          "name": "cnml:pqc-profile",
+          "value": "CNML-PQ-v2"
+        },
+        {
+          "name": "cnml:reference",
+          "value": "FIPS 204"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "cnml-alg:ml-dsa-87",
+      "name": "ml-dsa-87",
+      "properties": [
+        {
+          "name": "cnml:algorithm-family",
+          "value": "post-quantum"
+        },
+        {
+          "name": "cnml:status",
+          "value": "active"
+        },
+        {
+          "name": "cnml:pqc-profile",
+          "value": "CNML-PQ-v2"
+        },
+        {
+          "name": "cnml:reference",
+          "value": "FIPS 204"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "cnml-alg:slh-dsa-shake-256s",
+      "name": "slh-dsa-shake-256s",
+      "properties": [
+        {
+          "name": "cnml:algorithm-family",
+          "value": "post-quantum"
+        },
+        {
+          "name": "cnml:status",
+          "value": "active"
+        },
+        {
+          "name": "cnml:pqc-profile",
+          "value": "CNML-PQ-v2"
+        },
+        {
+          "name": "cnml:reference",
+          "value": "FIPS 205"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "cnml-alg:composite-ed25519-ml-dsa-65",
+      "name": "composite-ed25519-ml-dsa-65",
+      "properties": [
+        {
+          "name": "cnml:algorithm-family",
+          "value": "composite"
+        },
+        {
+          "name": "cnml:status",
+          "value": "active"
+        },
+        {
+          "name": "cnml:pqc-profile",
+          "value": "CNML-PQ-v2"
+        },
+        {
+          "name": "cnml:reference",
+          "value": "IETF LAMPS composite signatures (draft); FIPS 204 + RFC 8032"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "cnml-alg:composite-ml-dsa-65-rsa-4096",
+      "name": "composite-ml-dsa-65-rsa-4096",
+      "properties": [
+        {
+          "name": "cnml:algorithm-family",
+          "value": "composite"
+        },
+        {
+          "name": "cnml:status",
+          "value": "active"
+        },
+        {
+          "name": "cnml:pqc-profile",
+          "value": "CNML-PQ-v2"
+        },
+        {
+          "name": "cnml:reference",
+          "value": "IETF LAMPS composite signatures (draft); FIPS 204 + RFC 8017"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 3
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "cnml-alg:composite-ml-dsa-87-ed448",
+      "name": "composite-ml-dsa-87-ed448",
+      "properties": [
+        {
+          "name": "cnml:algorithm-family",
+          "value": "composite"
+        },
+        {
+          "name": "cnml:status",
+          "value": "active"
+        },
+        {
+          "name": "cnml:pqc-profile",
+          "value": "CNML-PQ-v2"
+        },
+        {
+          "name": "cnml:reference",
+          "value": "IETF LAMPS composite signatures (draft); FIPS 204 + RFC 8032"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 5
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "cnml-alg:ml-kem-768",
+      "name": "ml-kem-768",
+      "properties": [
+        {
+          "name": "cnml:algorithm-family",
+          "value": "post-quantum"
+        },
+        {
+          "name": "cnml:status",
+          "value": "active"
+        },
+        {
+          "name": "cnml:pqc-profile",
+          "value": "CNML-PQ-v2"
+        },
+        {
+          "name": "cnml:reference",
+          "value": "FIPS 203"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate"
+          ],
+          "nistQuantumSecurityLevel": 3
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "cnml-alg:ml-kem-1024",
+      "name": "ml-kem-1024",
+      "properties": [
+        {
+          "name": "cnml:algorithm-family",
+          "value": "post-quantum"
+        },
+        {
+          "name": "cnml:status",
+          "value": "active"
+        },
+        {
+          "name": "cnml:pqc-profile",
+          "value": "CNML-PQ-v2"
+        },
+        {
+          "name": "cnml:reference",
+          "value": "FIPS 203"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate"
+          ],
+          "nistQuantumSecurityLevel": 5
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "cnml-alg:sha256",
+      "name": "sha256",
+      "properties": [
+        {
+          "name": "cnml:algorithm-family",
+          "value": "hash"
+        },
+        {
+          "name": "cnml:status",
+          "value": "active"
+        },
+        {
+          "name": "cnml:pqc-profile",
+          "value": "CNML-PQ-v2"
+        },
+        {
+          "name": "cnml:reference",
+          "value": "FIPS 180-4"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "cnml-alg:sha512",
+      "name": "sha512",
+      "properties": [
+        {
+          "name": "cnml:algorithm-family",
+          "value": "hash"
+        },
+        {
+          "name": "cnml:status",
+          "value": "active"
+        },
+        {
+          "name": "cnml:pqc-profile",
+          "value": "CNML-PQ-v2"
+        },
+        {
+          "name": "cnml:reference",
+          "value": "FIPS 180-4"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      }
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "cnml-crypto@0.1.0",
+      "provides": [
+        "cnml-alg:ecdsa-p256",
+        "cnml-alg:ed25519",
+        "cnml-alg:rsa-4096-sha512",
+        "cnml-alg:ecdsa-p384-sha512",
+        "cnml-alg:ml-dsa-65",
+        "cnml-alg:ml-dsa-87",
+        "cnml-alg:slh-dsa-shake-256s",
+        "cnml-alg:composite-ed25519-ml-dsa-65",
+        "cnml-alg:composite-ml-dsa-65-rsa-4096",
+        "cnml-alg:composite-ml-dsa-87-ed448",
+        "cnml-alg:ml-kem-768",
+        "cnml-alg:ml-kem-1024",
+        "cnml-alg:sha256",
+        "cnml-alg:sha512"
+      ]
+    }
+  ]
+}

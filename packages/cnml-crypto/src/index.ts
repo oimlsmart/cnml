@@ -85,6 +85,15 @@ export { certificateToVerifiableCredential, instanceToVerifiableCredential } fro
 export type { VerifiableCredential, VcProof, CnmlCertificateView, CnmlProofFacts, StatusListBinding } from "./vc.ts";
 export { registryString, verifyAlgorithmRegistry } from "./algorithms.ts";
 export type { AlgorithmRegistry, RegistryVerification } from "./algorithms.ts";
+export {
+  capabilityReport,
+  buildCBOM,
+  primitiveOf,
+  CNML_CAPABILITIES_SCHEMA,
+  CYCLONEDX_CBOM_SCHEMA,
+  CNML_PQC_PROFILE,
+} from "./capabilities.ts";
+export type { CapabilityEntry, CapabilityReport } from "./capabilities.ts";
 export { findAllPaths, anchorBundle, rootDiversity, strongestPathFor } from "./trust-graph.ts";
 export type {
   SignatureChainLink,

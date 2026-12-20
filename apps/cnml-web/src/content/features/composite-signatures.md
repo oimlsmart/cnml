@@ -20,6 +20,8 @@ The composite is carried as two `ds:Signature` elements in the W3C XMLDSig envel
 
 FIPS 204 is the NIST standard that finalized ML-DSA in August 2024. CNML adopted ML-DSA-65 from the FIPS 204 finalization rather than earlier draft parameter sets, so signatures produced today conform to the published standard.
 
+The current profile is the [post-quantum profile v2](/docs/specifications/pqc-profile) (ADR-0008). It adds RSA-4096/SHA-512 + ML-DSA-65 dual signatures for standard certificates and ML-DSA-87 with Ed448-class composite signatures for long-lived roots. Both components must verify in every dual or composite signature. ML-KEM-768 and ML-KEM-1024 are reserved for key establishment and hybrid TLS.
+
 ## Why this design
 
 A single-algorithm signature, whether classical or post-quantum, concentrates risk in one algorithm. A classical-only signature becomes forgeable if a cryptographically relevant quantum computer is built. A post-quantum-only signature carries the residual risk that the newer lattice algorithm has an undiscovered weakness. The composite construction hedges both risks under a single verification rule.

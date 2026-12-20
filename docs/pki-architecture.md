@@ -86,25 +86,36 @@ is unreachable.
 
 ## Algorithms
 
-ALL levels use the same algorithm suite. No RSA. No ECDSA. No legacy.
+CNML uses the suites defined in the post-quantum profile v2 (ADR-0008).
+The classical default is ECDSA P-256 or Ed25519. The composite suite
+combines Ed25519 with ML-DSA-65 under AND semantics. Profile v2 adds
+RSA-4096/SHA-512 + ML-DSA-65 dual signing for standard certificates and
+ML-DSA-87 with Ed448-class composite signing for long-lived roots.
 
-| Level | Classical | Post-quantum | Total security |
+| Level | Classical | Post-quantum | Rule |
 |---|---|---|---|
-| Root CA | Ed25519 | ML-DSA-65 | 128-bit classical + 128-bit PQ |
-| Intermediate CA | Ed25519 | ML-DSA-65 | same |
-| Signer | Ed25519 | ML-DSA-65 | same |
-| CNML signature | Two XMLDSig signatures | — | Accept if either passes |
+| Root CA | RSA-4096/SHA-512 and ECDSA P-384/SHA-512 fallback | ML-DSA-87 + Ed448 composite (SLH-DSA-SHAKE-256s option) | Both classical and post-quantum signatures must verify |
+| Intermediate CA | RSA-4096/SHA-512 and ECDSA P-384/SHA-512 fallback | ML-DSA-65 composite | Both must verify |
+| Signer | Ed25519 or RSA-4096/SHA-512 | ML-DSA-65 composite | Both must verify |
+| CNML signature | Ed25519 (RFC 8032) | ML-DSA-65 (FIPS 204) | Composite is valid only when both components verify |
 
 **Ed25519** (RFC 8032): 128-bit classical security. 32-byte keys.
 64-byte signatures. Deterministic signing (no nonce-reuse risk).
 Fastest standardised signature algorithm.
 
-**ML-DSA-65** (NIST FIPS 204): ~128-bit post-quantum security. Lattice-
-based. Resists Shor's algorithm. ~3300-byte signatures. ~1952-byte keys.
+**ML-DSA-65** (NIST FIPS 204): NIST security category 3. Lattice-
+based. Resists Shor's algorithm. About 3309-byte signatures and 1952-byte
+public keys.
 
-**Hybrid**: every signature operation produces both. If a future quantum
-computer breaks Ed25519, ML-DSA still holds. If a lattice attack breaks
-ML-DSA, Ed25519 still holds. Verifiers accept if EITHER is valid.
+**ML-KEM** (NIST FIPS 203): key-encapsulation mechanism. ML-KEM-768 and
+ML-KEM-1024 provide post-quantum key establishment and hybrid TLS; they
+are never used as signature algorithms.
+
+**Hybrid**: every signature operation produces both components. If a
+quantum computer breaks the classical component, ML-DSA still holds. If
+a lattice attack breaks ML-DSA, the classical component still holds.
+Verifiers require both components to validate and reject a signature
+when either component is missing or invalid.
 
 **See:** `docs/pki-diagrams/04-hybrid-signature.svg`
 
@@ -142,8 +153,8 @@ When a verifier uploads a `.cnml.xml`:
    check OIML-CS status
 7. **Signature valid?** — verify BOTH Ed25519 and ML-DSA-65 signatures
 
-Steps 3-6 fetch artifacts from the CDN (cached 24 hours). Step 7 checks
-the dual XMLDSig signatures independently.
+Steps 3-6 fetch artifacts from the CDN (cached 24 hours). Step 7
+requires both XMLDSig signatures to verify.
 
 **See:** `docs/pki-diagrams/06-cert-chain-verification.svg`
 

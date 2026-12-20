@@ -1,0 +1,183 @@
+{
+  "schema": "cnml-capabilities/1",
+  "profile": "CNML-PQ-v2",
+  "registryVersion": 2,
+  "published": "2026-12-20",
+  "algorithms": [
+    {
+      "id": "ecdsa-p256",
+      "primitive": "signature",
+      "family": "classical",
+      "status": "active",
+      "reference": "FIPS 186-4",
+      "signatureMethodUris": [
+        "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256"
+      ],
+      "classicalSecurityLevel": 128,
+      "nistQuantumSecurityLevel": 0,
+      "deprecationDate": null,
+      "retirementDate": null
+    },
+    {
+      "id": "ed25519",
+      "primitive": "signature",
+      "family": "classical",
+      "status": "active",
+      "reference": "RFC 8032",
+      "signatureMethodUris": [
+        "http://www.w3.org/2021/04/xmldsig#ed25519",
+        "urn:ietf:params:xml:ns:cite:ed25519"
+      ],
+      "classicalSecurityLevel": 128,
+      "nistQuantumSecurityLevel": 0,
+      "deprecationDate": null,
+      "retirementDate": null
+    },
+    {
+      "id": "rsa-4096-sha512",
+      "primitive": "signature",
+      "family": "classical",
+      "status": "active",
+      "reference": "RFC 8017",
+      "signatureMethodUris": [],
+      "classicalSecurityLevel": null,
+      "nistQuantumSecurityLevel": 0,
+      "deprecationDate": null,
+      "retirementDate": null
+    },
+    {
+      "id": "ecdsa-p384-sha512",
+      "primitive": "signature",
+      "family": "classical",
+      "status": "active",
+      "reference": "FIPS 186-4",
+      "signatureMethodUris": [],
+      "classicalSecurityLevel": null,
+      "nistQuantumSecurityLevel": 0,
+      "deprecationDate": null,
+      "retirementDate": null
+    },
+    {
+      "id": "ml-dsa-65",
+      "primitive": "signature",
+      "family": "post-quantum",
+      "status": "active",
+      "reference": "FIPS 204",
+      "signatureMethodUris": [
+        "http://www.w3.org/2007/05/xmldsig-more#ml-dsa-65"
+      ],
+      "classicalSecurityLevel": null,
+      "nistQuantumSecurityLevel": 3,
+      "deprecationDate": null,
+      "retirementDate": null
+    },
+    {
+      "id": "ml-dsa-87",
+      "primitive": "signature",
+      "family": "post-quantum",
+      "status": "active",
+      "reference": "FIPS 204",
+      "signatureMethodUris": [],
+      "classicalSecurityLevel": null,
+      "nistQuantumSecurityLevel": 5,
+      "deprecationDate": null,
+      "retirementDate": null
+    },
+    {
+      "id": "slh-dsa-shake-256s",
+      "primitive": "signature",
+      "family": "post-quantum",
+      "status": "active",
+      "reference": "FIPS 205",
+      "signatureMethodUris": [],
+      "classicalSecurityLevel": null,
+      "nistQuantumSecurityLevel": 5,
+      "deprecationDate": null,
+      "retirementDate": null
+    },
+    {
+      "id": "composite-ed25519-ml-dsa-65",
+      "primitive": "signature",
+      "family": "composite",
+      "status": "active",
+      "reference": "IETF LAMPS composite signatures (draft); FIPS 204 + RFC 8032",
+      "signatureMethodUris": [],
+      "classicalSecurityLevel": null,
+      "nistQuantumSecurityLevel": 3,
+      "deprecationDate": null,
+      "retirementDate": null
+    },
+    {
+      "id": "composite-ml-dsa-65-rsa-4096",
+      "primitive": "signature",
+      "family": "composite",
+      "status": "active",
+      "reference": "IETF LAMPS composite signatures (draft); FIPS 204 + RFC 8017",
+      "signatureMethodUris": [],
+      "classicalSecurityLevel": null,
+      "nistQuantumSecurityLevel": 3,
+      "deprecationDate": null,
+      "retirementDate": null
+    },
+    {
+      "id": "composite-ml-dsa-87-ed448",
+      "primitive": "signature",
+      "family": "composite",
+      "status": "active",
+      "reference": "IETF LAMPS composite signatures (draft); FIPS 204 + RFC 8032",
+      "signatureMethodUris": [],
+      "classicalSecurityLevel": null,
+      "nistQuantumSecurityLevel": 5,
+      "deprecationDate": null,
+      "retirementDate": null
+    },
+    {
+      "id": "ml-kem-768",
+      "primitive": "kem",
+      "family": "post-quantum",
+      "status": "active",
+      "reference": "FIPS 203",
+      "signatureMethodUris": [],
+      "classicalSecurityLevel": null,
+      "nistQuantumSecurityLevel": 3,
+      "deprecationDate": null,
+      "retirementDate": null
+    },
+    {
+      "id": "ml-kem-1024",
+      "primitive": "kem",
+      "family": "post-quantum",
+      "status": "active",
+      "reference": "FIPS 203",
+      "signatureMethodUris": [],
+      "classicalSecurityLevel": null,
+      "nistQuantumSecurityLevel": 5,
+      "deprecationDate": null,
+      "retirementDate": null
+    },
+    {
+      "id": "sha256",
+      "primitive": "hash",
+      "family": "hash",
+      "status": "active",
+      "reference": "FIPS 180-4",
+      "signatureMethodUris": [],
+      "classicalSecurityLevel": null,
+      "nistQuantumSecurityLevel": 0,
+      "deprecationDate": null,
+      "retirementDate": null
+    },
+    {
+      "id": "sha512",
+      "primitive": "hash",
+      "family": "hash",
+      "status": "active",
+      "reference": "FIPS 180-4",
+      "signatureMethodUris": [],
+      "classicalSecurityLevel": null,
+      "nistQuantumSecurityLevel": 0,
+      "deprecationDate": null,
+      "retirementDate": null
+    }
+  ]
+}
