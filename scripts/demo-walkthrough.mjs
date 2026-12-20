@@ -25,7 +25,7 @@ function serve(dir, base) {
       const candidates = [file];
       if (!extname(file)) candidates.push(join(file, "index.html"));
       let body;
-      for (const c of candidates) { try { body = readFileSync(c); file = c; break; } catch {} }
+      for (const c of candidates) { try { body = readFileSync(c); file = c; break; } catch { /* try next candidate */ } }
       if (!body) { res.writeHead(404); res.end(); return; }
       res.writeHead(200, { "content-type": MIME[extname(file)] ?? "application/octet-stream" });
       res.end(body);
