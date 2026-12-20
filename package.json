@@ -17,6 +17,7 @@
     "gen:glossary": "node --experimental-strip-types --no-warnings scripts/build-glossary.ts",
     "gen:validators": "pnpm --filter @oimlsmart/cnml-xml gen:validators",
     "gen:capabilities": "node --experimental-strip-types --no-warnings scripts/generate-capabilities.ts",
+    "capabilities": "node --experimental-strip-types --no-warnings scripts/cnml-capabilities.ts",
     "test:audit": "pnpm --filter cnml-web test:audit",
     "test:e2e": "playwright test --config=playwright.config.cjs",
     "test:e2e:headed": "playwright test --config=playwright.config.cjs --headed",

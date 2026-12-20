@@ -256,6 +256,119 @@ export function algorithmIdForSignatureMethod(
   )?.id;
 }
 
+/**
+ * Provisional / pre-final suite identifiers and their replacements.
+ *
+ * "PQ ML-768" is not a FIPS 204 ML-DSA parameter set: ML-DSA-65 is the
+ * category-3 signature suite and ML-KEM-768 is a FIPS 203 key-encapsulation
+ * mechanism. A provisional identifier must be rejected with a message that
+ * names the replacement, never silently accepted.
+ */
+const PROVISIONAL_SUITE_REPLACEMENTS = new Map<string, string>([
+  [
+    "ml-dsa-768",
+    "ML-DSA-65 (FIPS 204 signature) or ML-KEM-768 (FIPS 203 key encapsulation)",
+  ],
+  [
+    "pq-ml-768",
+    "ML-DSA-65 (FIPS 204 signature) or ML-KEM-768 (FIPS 203 key encapsulation)",
+  ],
+  [
+    "pq-ml-dsa-768",
+    "ML-DSA-65 (FIPS 204 signature) or ML-KEM-768 (FIPS 203 key encapsulation)",
+  ],
+  [
+    "ml-768",
+    "ML-DSA-65 (FIPS 204 signature) or ML-KEM-768 (FIPS 203 key encapsulation)",
+  ],
+]);
+
+const GENERIC_PROVISIONAL_REPLACEMENT =
+  "a registered CNML signature suite (see /.well-known/cnml/algorithms.json)";
+
+function normalizeSuiteId(suiteId: string): string {
+  return suiteId.trim().toLowerCase();
+}
+
+/**
+ * True for provisional-style suite identifiers that must never be accepted:
+ * the documented "ML-768" aliases and any `pq-` / `pq_` provisional namespace.
+ */
+export function isProvisionalSuite(suiteId: string): boolean {
+  const id = normalizeSuiteId(suiteId);
+  return (
+    PROVISIONAL_SUITE_REPLACEMENTS.has(id) ||
+    id.startsWith("pq-") ||
+    id.startsWith("pq_")
+  );
+}
+
+export interface ResolvedSignatureSuite {
+  ok: true;
+  id: string;
+  entry: AlgorithmEntry;
+  status: AlgorithmStatus;
+}
+
+export interface RejectedSignatureSuite {
+  ok: false;
+  id: string;
+  kind: "unknown" | "provisional" | "not-signature";
+  reason: string;
+  replacement?: string;
+}
+
+export type SignatureSuiteResolution =
+  | ResolvedSignatureSuite
+  | RejectedSignatureSuite;
+
+/**
+ * Resolve a signature suite identifier against the registry.
+ *
+ * Provisional identifiers are rejected first (with a replacement named in
+ * the reason), then unregistered identifiers, then entries whose primitive
+ * is not a signature (for example ML-KEM or a hash). Registered signature
+ * suites resolve with their lifecycle status, leaving policy enforcement
+ * (active / deprecated / retired) to the verifier.
+ */
+export function resolveSignatureSuite(
+  registry: AlgorithmRegistry,
+  suiteId: string,
+): SignatureSuiteResolution {
+  if (isProvisionalSuite(suiteId)) {
+    const replacement =
+      PROVISIONAL_SUITE_REPLACEMENTS.get(normalizeSuiteId(suiteId)) ??
+      GENERIC_PROVISIONAL_REPLACEMENT;
+    return {
+      ok: false,
+      id: suiteId,
+      kind: "provisional",
+      replacement,
+      reason: `unsupported provisional suite ${suiteId}; use ${replacement}`,
+    };
+  }
+  const entry = registry.algorithms.find((a) => a.id === suiteId);
+  if (!entry) {
+    return {
+      ok: false,
+      id: suiteId,
+      kind: "unknown",
+      reason: `unsupported unknown signature suite ${suiteId}`,
+    };
+  }
+  const primitive =
+    entry.primitive ?? (entry.family === "hash" ? "hash" : "signature");
+  if (primitive !== "signature") {
+    return {
+      ok: false,
+      id: suiteId,
+      kind: "not-signature",
+      reason: `unsupported suite ${suiteId}: ${primitive} is not a signature suite`,
+    };
+  }
+  return { ok: true, id: entry.id, entry, status: entry.status };
+}
+
 /** Fetch a published registry from its well-known URL. */
 export async function loadAlgorithmRegistry(url: string): Promise<AlgorithmRegistry> {
   const res = await fetch(url);
