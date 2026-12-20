@@ -4,6 +4,7 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import {
   capabilityReport,
   buildCBOM,
@@ -72,4 +73,24 @@ test("changing the algorithm inventory changes the CBOM serial", async () => {
   const first = await buildCBOM();
   const changed = await buildCBOM(registry);
   assert.notEqual(first.serialNumber, changed.serialNumber);
+});
+
+test("committed well-known capability artifacts match registry-generated output", async () => {
+  const wellKnown = new URL(
+    "../../../apps/cnml-web/public/.well-known/cnml/",
+    import.meta.url,
+  );
+  const expected: Array<[string, string]> = [
+    ["algorithms.json", `${JSON.stringify(DEFAULT_ALGORITHM_REGISTRY, null, 2)}\n`],
+    ["capabilities.json", `${JSON.stringify(capabilityReport(), null, 2)}\n`],
+    ["cbom.json", `${JSON.stringify(await buildCBOM(), null, 2)}\n`],
+  ];
+  for (const [name, generated] of expected) {
+    const committed = readFileSync(new URL(name, wellKnown), "utf8");
+    assert.equal(
+      committed,
+      generated,
+      `${name} is out of sync with the registry; run pnpm gen:capabilities`,
+    );
+  }
 });

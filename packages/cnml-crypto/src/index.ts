@@ -83,8 +83,19 @@ export type { ExchangeFailure, ExchangeHolder } from "./exchange-client.ts";
 export type { ChallengePolicy, ChallengeResult, ChallengeRegistry } from "./challenge.ts";
 export { certificateToVerifiableCredential, instanceToVerifiableCredential } from "./vc.ts";
 export type { VerifiableCredential, VcProof, CnmlCertificateView, CnmlProofFacts, StatusListBinding } from "./vc.ts";
-export { registryString, verifyAlgorithmRegistry } from "./algorithms.ts";
-export type { AlgorithmRegistry, RegistryVerification } from "./algorithms.ts";
+export {
+  registryString,
+  verifyAlgorithmRegistry,
+  resolveSignatureSuite,
+  isProvisionalSuite,
+} from "./algorithms.ts";
+export type {
+  AlgorithmRegistry,
+  RegistryVerification,
+  SignatureSuiteResolution,
+  ResolvedSignatureSuite,
+  RejectedSignatureSuite,
+} from "./algorithms.ts";
 export {
   capabilityReport,
   buildCBOM,
