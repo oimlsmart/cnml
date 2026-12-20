@@ -9,7 +9,7 @@
  *                                    [--only site1,site2] [--out report.json]
  */
 import http from "node:http";
-import { existsSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { extname, join, resolve } from "node:path";
 import AxeBuilder from "@axe-core/playwright";
 import { chromium } from "playwright";
@@ -69,13 +69,13 @@ function serveSite(dir, base) {
       }
       let filePath = resolve(join(dir, pathname));
       if (!filePath.startsWith(resolve(dir))) { res.writeHead(403); res.end(); return; }
-      try {
-        if (statSync(filePath).isDirectory()) filePath = join(filePath, "index.html");
-      } catch {
-        if (!extname(filePath)) filePath = `${filePath}/index.html`;
+      const candidates = [filePath];
+      if (!extname(filePath)) candidates.push(join(filePath, "index.html"));
+      let body;
+      for (const candidate of candidates) {
+        try { body = readFileSync(candidate); filePath = candidate; break; } catch { /* try next candidate */ }
       }
-      if (!existsSync(filePath)) { res.writeHead(404); res.end("not found"); return; }
-      const body = readFileSync(filePath);
+      if (!body) { res.writeHead(404); res.end("not found"); return; }
       res.writeHead(200, { "content-type": MIME[extname(filePath)] ?? "application/octet-stream" });
       res.end(body);
     });
