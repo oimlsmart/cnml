@@ -6,8 +6,8 @@ import { sections } from '../data/docs-sections';
 
 <Base title="Docs">
   <section class="mx-auto max-w-7xl px-6 py-12">
-    <div class="grid grid-cols-12 gap-8">
-      <aside class="col-span-3 border-r border-[var(--rule)] pr-6">
+    <div class="grid grid-cols-1 gap-8 md:grid-cols-12">
+      <aside class="md:col-span-3 md:border-r md:border-[var(--rule)] md:pr-6">
         <h2 class="text-xs uppercase tracking-wider text-[var(--ink-muted)] font-semibold mb-3">Contents</h2>
         {sections.map(s => (
           <div class="mb-5">
@@ -23,7 +23,7 @@ import { sections } from '../data/docs-sections';
           <a href={url('/diagrams')} class="hover:text-[var(--accent)]">Diagrams gallery</a>
         </div>
       </aside>
-      <div class="col-span-9">
+      <div class="min-w-0 md:col-span-9">
         <h1 class="text-4xl font-bold mb-2">CNML Documentation</h1>
         <p class="text-[var(--ink-muted)] mb-6">This documentation is a proposal for OIML from the OIML SMART programme. Every specification, diagram, and operational description is a draft and may change without notice as the proposal evolves.</p>
         <p class="text-[var(--ink-muted)] mb-10">CNML is the Certificat Numérique de Métrologie Légale, the digital certificate format for OIML type approvals developed under the OIML SMART programme. The pages below cover what CNML is, why it exists, how it works, and how each audience participates.</p>
@@ -31,9 +31,9 @@ import { sections } from '../data/docs-sections';
         {sections.map(s => (
           <section class="mb-10">
             <h2 class="text-xs uppercase tracking-[0.1em] text-[var(--ink-muted)] font-semibold mb-4 border-b border-[var(--rule)] pb-2">{s.title}</h2>
-            <div class="grid grid-cols-2 gap-px bg-[var(--rule)]">
+            <div class="grid grid-cols-1 gap-px bg-[var(--rule)] sm:grid-cols-2">
               {s.docs.map(d => (
-                <a href={url(`/docs/${d.slug}`)} class="block p-5 bg-[var(--paper)] hover:bg-[var(--accent-soft)] transition-colors">
+                <a href={url(`/docs/${d.slug}`)} class="block min-w-0 break-words p-5 bg-[var(--paper)] hover:bg-[var(--accent-soft)] transition-colors">
                   <div class="font-semibold mb-1 text-[var(--ink)]">{d.title}</div>
                   <div class="text-sm text-[var(--ink-muted)]">{d.desc}</div>
                 </a>
