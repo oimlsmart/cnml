@@ -1,0 +1,50 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/did/v1"
+  ],
+  "id": "did:web:www.oimlsmart.org:cnml",
+  "verificationMethod": [
+    {
+      "id": "did:web:www.oimlsmart.org:cnml#biml-root-2026-dev",
+      "type": "JsonWebKey2020",
+      "controller": "did:web:www.oimlsmart.org:cnml",
+      "publicKeyJwk": {
+        "kty": "EC",
+        "crv": "P-256",
+        "x": "1cKkkJYDewkoVVLNbH8IeQ5jXCzNPcjBx7hCZBOMmGY",
+        "y": "Fr7LPeYWtmDjvBwo9DCWhcq6ugIa5QchIo-6pp1HoeM"
+      },
+      "validFrom": "2026-01-01T00:00:00Z",
+      "validUntil": "2031-01-01T00:00:00Z"
+    },
+    {
+      "id": "did:web:www.oimlsmart.org:cnml#ia-development-2026",
+      "type": "JsonWebKey2020",
+      "controller": "did:web:www.oimlsmart.org:cnml",
+      "publicKeyJwk": {
+        "kty": "EC",
+        "crv": "P-256",
+        "x": "-s-rOJIIuLjZGk_gjP9ln5VgqTAJb-87irvy5uwFh4c",
+        "y": "ZxW8EMmDGY8msRbR_4JKOBsh6NV8Ywzwj5Bfl1zOCNo"
+      },
+      "validFrom": "2026-01-01T00:00:00Z",
+      "validUntil": "2028-01-01T00:00:00Z"
+    }
+  ],
+  "assertionMethod": [
+    "did:web:www.oimlsmart.org:cnml#biml-root-2026-dev",
+    "did:web:www.oimlsmart.org:cnml#ia-development-2026"
+  ],
+  "service": [
+    {
+      "id": "did:web:www.oimlsmart.org:cnml#jwks",
+      "type": "JsonWebKeySet",
+      "serviceEndpoint": "https://www.oimlsmart.org/cnml/.well-known/jwks.json"
+    },
+    {
+      "id": "did:web:www.oimlsmart.org:cnml#trust-anchors",
+      "type": "TrustAnchorManifest",
+      "serviceEndpoint": "https://www.oimlsmart.org/cnml/trust-anchors.json"
+    }
+  ]
+}

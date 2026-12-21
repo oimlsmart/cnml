@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use CNML specifications, libraries or verifier, please cite it using the metadata below."
+type: software
+title: "CNML — OIML Certificat Numérique de Métrologie Légale"
+abstract: "The CNML specification, post-quantum profile v2, crypto libraries and offline-capable browser verifier for OIML type-approval certificates."
+authors:
+  - name: "OIML SMART"
+version: 0.1.0
+repository-code: "https://github.com/oimlsmart/cnml"
+url: "https://www.oimlsmart.org/cnml/"
+license: MIT
+keywords:
+  - OIML
+  - CNML
+  - certificates
+  - post-quantum
+  - legal metrology
