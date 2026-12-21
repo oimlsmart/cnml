@@ -10,9 +10,9 @@ test("both dev and production CSPs allow unsafe-inline for scripts", () => {
   // (new Function) on the verify page.
   const prod = buildCsp({ dev: false });
   const dev = buildCsp({ dev: true });
-  const match = (csp: string) => csp.match(/script-src '[^']*'(?: '[^']*')*/);
-  assert.equal(match(prod)?.[0], "script-src 'self' 'unsafe-inline' 'unsafe-eval'");
-  assert.equal(match(dev)?.[0], "script-src 'self' 'unsafe-inline' 'unsafe-eval'");
+  const match = (csp: string) => csp.match(/script-src [^;]*/);
+  assert.equal(match(prod)?.[0], "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://static.cloudflareinsights.com");
+  assert.equal(match(dev)?.[0], "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://static.cloudflareinsights.com");
 });
 
 test("both CSPs omit frame-ancestors (unenforceable via meta)", () => {
@@ -46,18 +46,20 @@ test("dev img-src names the front door (the shell's absolute brand marks); produ
   assert.equal(imgSrc(prod), "img-src 'self' data:");
 });
 
-test("both CSPs restrict connect-src to self + oimlsmart.org + the two OTS calendars", () => {
+test("both CSPs restrict connect-src to self + oimlsmart.org + the two OTS calendars + Cloudflare analytics", () => {
   const prod = buildCsp({ dev: false });
   // The exact origin set, parsed — never a substring match on
-  // URL-shaped text: the connect-src is exactly these four tokens, in
+  // URL-shaped text: the connect-src is exactly these tokens, in
   // order (the required CNML time attestation stamps from the browser;
-  // the two public OTS calendars it posts digests to, nothing wider).
+  // the two public OTS calendars it posts digests to; the owner-approved
+  // edge analytics beacon endpoint).
   const connectSrc = prod.split("; ").find((d) => d.startsWith("connect-src ")) ?? "";
   assert.deepEqual(connectSrc.slice("connect-src ".length).split(" "), [
     "'self'",
     "https://www.oimlsmart.org",
     "https://alice.btc.calendar.opentimestamps.org",
     "https://finney.calendar.opentimestamps.org",
+    "https://cloudflareinsights.com",
   ]);
 });
 
@@ -68,6 +70,7 @@ test("the Cloudflare Pages _headers script policy matches the meta CSP", () => {
   // 'self' here silently blocks all scripts on the Pages deployment.
   const headers = readFileSync(new URL("../../public/_headers", import.meta.url), "utf8");
   const line = headers.split("\n").find((l) => l.trim().startsWith("Content-Security-Policy:")) ?? "";
-  assert.match(line, /script-src 'self' 'unsafe-inline' 'unsafe-eval'/);
+  assert.match(line, /script-src 'self' 'unsafe-inline' 'unsafe-eval' https:\/\/static\.cloudflareinsights\.com/);
+  assert.match(line, /connect-src [^;]*https:\/\/cloudflareinsights\.com/);
   assert.ok(!line.includes("report-uri"), "the CSP names a reporting endpoint that is not configured");
 });

@@ -11,10 +11,12 @@
 /*
   # Content Security Policy. The script/style policy matches the meta
   # tag (src/lib/csp.ts): Astro's inline hydration scripts need
-  # 'unsafe-inline' and the verify page's AJV schema compilation needs
-  # 'unsafe-eval'. The header adds frame-ancestors (meta cannot enforce
-  # it). No report-uri: no reporting endpoint is configured.
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://www.oimlsmart.org https://alice.btc.calendar.opentimestamps.org https://finney.calendar.opentimestamps.org; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none';
+  # 'unsafe-inline', the verify page's AJV schema compilation needs
+  # 'unsafe-eval', and the edge-injected Cloudflare Web Analytics beacon
+  # (owner-approved) needs its script + connect origins. The header adds
+  # frame-ancestors (meta cannot enforce it). No report-uri: no reporting
+  # endpoint is configured.
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://www.oimlsmart.org https://alice.btc.calendar.opentimestamps.org https://finney.calendar.opentimestamps.org https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none';
 
   # HSTS — preload-eligible. The root domain must also serve this
   # on every response for preload inclusion.

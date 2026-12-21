@@ -27,10 +27,14 @@ export interface CspOptions {
  * only; production's connect-src stays pinned to the exact set. */
 const DEMO_CA_ORIGIN = "http://localhost:4455";
 
+// Edge-injected Cloudflare Web Analytics beacon (owner-approved).
+const ANALYTICS_SCRIPT_ORIGIN = "https://static.cloudflareinsights.com";
+const ANALYTICS_CONNECT_ORIGIN = "https://cloudflareinsights.com";
+
 export function buildCsp(opts: CspOptions): string {
   const connectSrc = opts.dev
-    ? `connect-src 'self' ${DEMO_CA_ORIGIN} https://www.oimlsmart.org https://alice.btc.calendar.opentimestamps.org https://finney.calendar.opentimestamps.org`
-    : "connect-src 'self' https://www.oimlsmart.org https://alice.btc.calendar.opentimestamps.org https://finney.calendar.opentimestamps.org";
+    ? `connect-src 'self' ${DEMO_CA_ORIGIN} https://www.oimlsmart.org https://alice.btc.calendar.opentimestamps.org https://finney.calendar.opentimestamps.org ${ANALYTICS_CONNECT_ORIGIN}`
+    : `connect-src 'self' https://www.oimlsmart.org https://alice.btc.calendar.opentimestamps.org https://finney.calendar.opentimestamps.org ${ANALYTICS_CONNECT_ORIGIN}`;
   // The house shell's brand marks are front-door absolute (the shell
   // contract: the logos resolve from any host). In production that IS
   // 'self' (the site serves under www.oimlsmart.org/cnml/); on the dev
@@ -41,7 +45,7 @@ export function buildCsp(opts: CspOptions): string {
     : "img-src 'self' data:";
   return [
     "default-src 'self'",
-    "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+    `script-src 'self' 'unsafe-inline' 'unsafe-eval' ${ANALYTICS_SCRIPT_ORIGIN}`,
     "style-src 'self' 'unsafe-inline'",
     imgSrc,
     "font-src 'self'",
