@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { buildCsp } from "./csp.ts";
 
 test("both dev and production CSPs allow unsafe-inline for scripts", () => {
@@ -58,4 +59,15 @@ test("both CSPs restrict connect-src to self + oimlsmart.org + the two OTS calen
     "https://alice.btc.calendar.opentimestamps.org",
     "https://finney.calendar.opentimestamps.org",
   ]);
+});
+
+test("the Cloudflare Pages _headers script policy matches the meta CSP", () => {
+  // Cloudflare Pages enforces _headers and the <meta> CSP together, so
+  // the header script-src must allow what Astro's inline hydration
+  // scripts and the verify page's AJV (new Function) need; a strict
+  // 'self' here silently blocks all scripts on the Pages deployment.
+  const headers = readFileSync(new URL("../../public/_headers", import.meta.url), "utf8");
+  const line = headers.split("\n").find((l) => l.trim().startsWith("Content-Security-Policy:")) ?? "";
+  assert.match(line, /script-src 'self' 'unsafe-inline' 'unsafe-eval'/);
+  assert.ok(!line.includes("report-uri"), "the CSP names a reporting endpoint that is not configured");
 });
