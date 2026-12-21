@@ -96,7 +96,9 @@ for (const site of sites) {
   const { server, port } = await serveSite(site.dir, site.base);
   const siteResult = { id: site.id, base: site.base, pages: [] };
   for (const pagePath of site.pages) {
-    const context = await browser.newContext();
+    // Reduced motion settles entrance fades at their final opacity, so
+    // axe measures the steady-state colors rather than a mid-animation blend.
+    const context = await browser.newContext({ reducedMotion: "reduce" });
     const page = await context.newPage();
     const url = `http://127.0.0.1:${port}${pagePath}`;
     let result;
