@@ -1,0 +1,25 @@
+{
+  "keys": [
+    {
+      "kty": "EC",
+      "crv": "P-256",
+      "x": "1cKkkJYDewkoVVLNbH8IeQ5jXCzNPcjBx7hCZBOMmGY",
+      "y": "Fr7LPeYWtmDjvBwo9DCWhcq6ugIa5QchIo-6pp1HoeM",
+      "kid": "c307d940faaafe3d233957de055d4fd3c382ef13d076060a4b28c8423727ad72",
+      "use": "sig",
+      "alg": "ES256"
+    },
+    {
+      "kty": "EC",
+      "crv": "P-256",
+      "x": "-s-rOJIIuLjZGk_gjP9ln5VgqTAJb-87irvy5uwFh4c",
+      "y": "ZxW8EMmDGY8msRbR_4JKOBsh6NV8Ywzwj5Bfl1zOCNo",
+      "kid": "404b4740e6ed9b18a405208e6113243be4a39c560b755c6ce34c5d309e6baf6f",
+      "use": "sig",
+      "alg": "ES256"
+    }
+  ],
+  "version": "2026.07-dev",
+  "schema_version": "2026.07",
+  "published_at": "2026-07-27T16:17:55Z"
+}

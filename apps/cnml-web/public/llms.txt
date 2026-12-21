@@ -1,0 +1,20 @@
+# CNML (Certificate Notation Markup Language)
+
+> CNML is the OIML SMART post-quantum certificate format and verifier for legal-metrology certificates: specifications, trust anchors, PQC capability report and an offline-capable browser verifier.
+
+## Machine-readable
+
+- [Algorithm registry](https://www.oimlsmart.org/cnml/.well-known/cnml/algorithms.json): single-source algorithm registry (PQC profile v2)
+- [Capabilities](https://www.oimlsmart.org/cnml/.well-known/cnml/capabilities.json): capability report
+- [CBOM](https://www.oimlsmart.org/cnml/.well-known/cnml/cbom.json): deterministic CycloneDX 1.6 cryptographic bill of materials
+- [JWKS](https://www.oimlsmart.org/cnml/.well-known/jwks.json): trust-anchor public keys
+- [DID document](https://www.oimlsmart.org/cnml/did.json): did:web:www.oimlsmart.org:cnml
+- [Trust status](https://www.oimlsmart.org/cnml/.well-known/cnml/trust-status.json): key rotation metadata and validity windows
+- [Trust anchors](https://www.oimlsmart.org/cnml/trust-anchors.json): anchor manifest
+- [API catalogue](https://www.oimlsmart.org/docs/api-catalogue/): endpoints across the OIML SMART estate
+
+## Documentation
+
+- [CNML docs](https://www.oimlsmart.org/cnml/docs/): architecture, roles and implementation
+- [PQC profile](https://www.oimlsmart.org/cnml/docs/specifications/pqc-profile/): post-quantum profile v2
+- [Verify](https://www.oimlsmart.org/cnml/verify/): verify a CNML certificate
