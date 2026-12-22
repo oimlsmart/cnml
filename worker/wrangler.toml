@@ -1,0 +1,21 @@
+name = "cnml-trust-worker"
+main = "src/index.ts"
+compatibility_date = "2026-12-22"
+workers_dev = true
+
+routes = [
+  { pattern = "cnml-api.oimlsmart.org", custom_domain = true },
+  { pattern = "oimlsmart.org/cnml/api/*", zone_name = "oimlsmart.org" },
+  { pattern = "www.oimlsmart.org/cnml/api/*", zone_name = "oimlsmart.org" },
+]
+
+[vars]
+PUBLIC_ORIGIN = "https://www.oimlsmart.org/cnml"
+CERTIFICATES_API = "https://certificates.oimlsmart.org"
+
+[[kv_namespaces]]
+binding = "CNML_CERT_INDEX"
+id = "940360d8cccc4d18b5eb5a88461c16c6"
+
+[observability]
+enabled = true

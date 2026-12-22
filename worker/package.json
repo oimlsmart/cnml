@@ -1,0 +1,10 @@
+{
+  "name": "cnml-trust-worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "CNML verification, passport, status and transparency monitor Worker",
+  "scripts": {
+    "test": "node --disable-warning=ExperimentalWarning --test test/*.test.mjs"
+  }
+}

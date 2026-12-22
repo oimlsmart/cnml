@@ -4,39 +4,64 @@
 // page — the rest of the site does not need offline support and a
 // wider scope would cache the docs unnecessarily).
 //
-// Strategy: stale-while-revalidate for same-origin GETs. The cache
-// is populated on first fetch and refreshed in the background. The
-// next visit serves the cached version immediately. This makes the
-// verify page usable offline after one online visit.
-//
-// Precache: on install, the SW caches the verify page's HTML shell
-// and the trust-anchor bundle. The hashed JS/CSS chunks are picked
-// up on first navigation through the SW (stale-while-revalidate).
+// Strategy: precache the verify page, its hashed JS/CSS assets, schemas,
+// trust-anchor/trust-status files and the transparency heads on install;
+// stale-while-revalidate for same-origin GETs thereafter. The first
+// online visit leaves enough cached to verify a CNML file offline.
 //
 // The cache version increments when the SW logic changes. The
 // activate handler deletes old caches.
 
-const CACHE = 'cnml-verify-v1';
+const CACHE = 'cnml-verify-v2';
 const BASE = '/cnml/';
-const PRECACHE_URLS = [
+const CORE_URLS = [
   BASE,
   `${BASE}verify/`,
   `${BASE}trust-anchors.json`,
+  `${BASE}.well-known/jwks.json`,
+  `${BASE}did.json`,
+  `${BASE}.well-known/cnml/trust-status.json`,
+  `${BASE}.well-known/cnml/algorithms.json`,
+  `${BASE}.well-known/cnml/capabilities.json`,
+  `${BASE}transparency/log/head.json`,
+  `${BASE}transparency/log/state-index.json`,
+  `${BASE}sw.js`,
 ];
+const SCHEMA_URLS = ['R60', 'R21', 'R76', 'R99', 'R61', 'R105', 'R129']
+  .map((id) => `${BASE}schemas/${id}.yaml`);
+
+async function discoverAssets() {
+  const urls = new Set();
+  try {
+    const res = await fetch(`${BASE}verify/`, { cache: 'reload' });
+    if (res.ok) {
+      const html = await res.text();
+      for (const match of html.matchAll(/(?:href|src)="(\/cnml\/[^"#?]+)"/g)) {
+        const url = match[1];
+        if (url.startsWith(`${BASE}_astro/`) || url.startsWith(`${BASE}schemas/`)) {
+          urls.add(url);
+        }
+      }
+    }
+  } catch {
+    // Discovery is best-effort; the core list still installs.
+  }
+  return [...urls];
+}
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     (async () => {
       const cache = await caches.open(CACHE);
-      // addAll is atomic: any failure rolls back. We tolerate 404s
-      // by adding each URL individually.
+      const discovered = await discoverAssets();
+      const urls = [...new Set([...CORE_URLS, ...SCHEMA_URLS, ...discovered])];
       await Promise.all(
-        PRECACHE_URLS.map(async (url) => {
+        urls.map(async (url) => {
           try {
             const res = await fetch(url, { cache: 'reload' });
             if (res.ok) await cache.put(url, res);
           } catch {
-            // Network failure during install is non-fatal. The
+            // Network failure during install is non-fatal; the
             // stale-while-revalidate handler will retry on fetch.
           }
         }),
@@ -63,8 +88,8 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
-  // Only handle same-origin requests. Cross-origin (Google Fonts,
-  // OIML API, etc.) goes straight to the network.
+  // Only handle same-origin requests. Cross-origin (OIML API, etc.)
+  // goes straight to the network.
   if (url.origin !== self.location.origin) return;
 
   event.respondWith(staleWhileRevalidate(request));
