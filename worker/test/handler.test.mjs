@@ -92,3 +92,14 @@ test("status accepts encoded certificate numbers containing slashes", async () =
   assert.equal(body.certificate.number, "R049/2006-GB1-2009.01 Rev. 2");
   globalThis.fetch = originalFetch;
 });
+
+test("root index and OpenAPI discovery", async () => {
+  const root = await req("/");
+  assert.equal(root.status, 200);
+  const idx = await root.json();
+  assert.equal(idx.schema, "cnml-trust-index/1");
+  assert.equal(idx.openapi, "/openapi.json");
+  const oa = await req("/openapi.json");
+  assert.equal(oa.status, 200);
+  assert.equal((await oa.json()).openapi, "3.1.0");
+});

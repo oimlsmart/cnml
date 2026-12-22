@@ -194,12 +194,53 @@ async function handleTransparency(env: Env, path: string): Promise<Response> {
   return proxyStatic(env, `/transparency/${log}/${suffix}`);
 }
 
+const OPENAPI = {
+  openapi: "3.1.0",
+  info: {
+    title: "CNML Trust API",
+    version: "0.1.0",
+    description: "CNML passport, certificate status, transparency monitor and trust discovery endpoints.",
+  },
+  paths: {
+    "/healthz": { get: { summary: "Service and KV health", responses: { "200": { description: "ok" } } } },
+    "/passport/{id}.json": { get: { summary: "KV-backed passport JSON-LD", parameters: [{ name: "id", in: "path", required: true, schema: { type: "string" } }], responses: { "200": { description: "passport" }, "404": { description: "not found" } } } },
+    "/status/{id}.json": { get: { summary: "Certificate status (CNML KV then certificates Worker)", parameters: [{ name: "id", in: "path", required: true, schema: { type: "string" } }], responses: { "200": { description: "status" } } } },
+    "/transparency": { get: { summary: "Transparency monitor: manifest, log heads and mirror state", responses: { "200": { description: "monitor summary" } } } },
+    "/transparency/{log}/{resource}": { get: { summary: "Published log head/leaf/proof/consistency/by-hash resource", parameters: [{ name: "log", in: "path", required: true, schema: { type: "string", enum: ["log", "log-b", "mirror"] } }, { name: "resource", in: "path", required: true, schema: { type: "string" } }], responses: { "200": { description: "resource" } } } },
+    "/.well-known/jwks.json": { get: { summary: "Trust anchor JWKS", responses: { "200": { description: "JWKS" } } } },
+    "/did.json": { get: { summary: "did:web DID document", responses: { "200": { description: "DID" } } } },
+    "/trust-anchors.json": { get: { summary: "Trust anchor manifest", responses: { "200": { description: "anchors" } } } },
+    "/.well-known/cnml/trust-status.json": { get: { summary: "Trust status and key rotation metadata", responses: { "200": { description: "status" } } } },
+  },
+};
+
 export async function handleFetch(request: Request, env: Env): Promise<Response> {
   const method = request.method.toUpperCase();
   if (method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
   if (method !== "GET" && method !== "HEAD") return error(405, "method_not_allowed", "Method not allowed");
   const url = new URL(request.url);
   const path = normalizePath(url.pathname);
+
+  if (path === "/" || path === "/index.json") {
+    return json({
+      schema: "cnml-trust-index/1",
+      service: "cnml-trust-worker",
+      version: "0.1.0",
+      description: "CNML verification, passport, status and transparency trust service",
+      docs: "https://www.oimlsmart.org/cnml/",
+      openapi: "/openapi.json",
+      endpoints: {
+        health: "/healthz",
+        passport: "/passport/{id}.json",
+        status: "/status/{id}.json",
+        transparency: "/transparency",
+        jwks: "/.well-known/jwks.json",
+        did: "/did.json",
+        trustStatus: "/.well-known/cnml/trust-status.json",
+      },
+    }, 200, { "Cache-Control": "public, max-age=300" });
+  }
+  if (path === "/openapi.json") return json(OPENAPI, 200, { "Cache-Control": "public, max-age=300" });
 
   if (path === "/healthz") {
     try {
