@@ -18,3 +18,11 @@
 - [CNML docs](https://www.oimlsmart.org/cnml/docs/): architecture, roles and implementation
 - [PQC profile](https://www.oimlsmart.org/cnml/docs/specifications/pqc-profile/): post-quantum profile v2
 - [Verify](https://www.oimlsmart.org/cnml/verify/): verify a CNML certificate
+
+## Service API
+
+- [Trust API health](https://cnml-api.oimlsmart.org/healthz): Cloudflare Worker health and KV status
+- [Passport lookup](https://cnml-api.oimlsmart.org/passport/CNML-DEMO-INSTANCE.json): KV-backed passport JSON-LD
+- [Certificate status](https://cnml-api.oimlsmart.org/status/2689.json): CNML KV plus certificates Worker integration (`valid` / `revoked` / `expired` / `unknown`)
+- [Transparency monitor](https://cnml-api.oimlsmart.org/transparency): RFC 6962 log heads, mirror state and proof/leaf/consistency resources
+- [Offline verify](https://www.oimlsmart.org/cnml/verify/): browser verification with precaching service worker
