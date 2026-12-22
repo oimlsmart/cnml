@@ -38,6 +38,14 @@ function normalizePath(pathname: string): string {
   return withoutTrailingSlashes(p) || "/";
 }
 
+function hasControlChars(value: string): boolean {
+  for (let i = 0; i < value.length; i++) {
+    const code = value.charCodeAt(i);
+    if (code < 0x20 || code === 0x7f) return true;
+  }
+  return false;
+}
+
 function mapCertificateStatus(raw: unknown): "valid" | "revoked" | "expired" | "unknown" {
   const s = String(raw ?? "").toLowerCase();
   if (s.includes("withdraw") || s.includes("revok") || s.includes("cancel")) return "revoked";
@@ -65,7 +73,7 @@ async function proxyStatic(env: Env, path: string): Promise<Response> {
 }
 
 async function handlePassport(env: Env, id: string): Promise<Response> {
-  if (!id || /[\x00-\x1f]/.test(id)) return error(400, "invalid_id", "Invalid certificate identifier");
+  if (!id || hasControlChars(id)) return error(400, "invalid_id", "Invalid certificate identifier");
   let raw: string | null = null;
   try {
     raw = await env.CNML_CERT_INDEX.get(`cert:${id}`);
@@ -97,7 +105,7 @@ async function handlePassport(env: Env, id: string): Promise<Response> {
 }
 
 async function handleStatus(env: Env, id: string): Promise<Response> {
-  if (!id || /[\x00-\x1f]/.test(id)) return error(400, "invalid_id", "Invalid certificate identifier");
+  if (!id || hasControlChars(id)) return error(400, "invalid_id", "Invalid certificate identifier");
   try {
     const kvStatus = await env.CNML_CERT_INDEX.get(`status:${id}`);
     if (kvStatus) {
