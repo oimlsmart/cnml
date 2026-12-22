@@ -6,6 +6,9 @@ allowBuilds:
   sharp: false
   workerd: false
 
+minimumReleaseAgeExclude:
+  - '@oimlsmart/site-shell@0.2.6'
+
 overrides:
   sharp: 0.35.2
   postcss: ^8.5.23
