@@ -99,7 +99,7 @@ onMounted(() => {
     <div v-else-if="payload">
       <div class="cnml-callout mb-4" :class="statusClass" role="status">
         <strong>Status:</strong> {{ statusLabel }}
-        <span v-if="payload.source" class="text-xs ml-2 opacity-80">(source: {{ payload.source }})</span>
+        <span v-if="payload.source" class="text-xs ml-2">(source: {{ payload.source }})</span>
       </div>
       <dl class="grid grid-cols-1 sm:grid-cols-2 gap-y-2 text-sm">
         <dt class="text-[var(--ink-muted)]">Certificate ID</dt>
