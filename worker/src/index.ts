@@ -14,6 +14,12 @@ const CORS: Record<string, string> = {
   "Access-Control-Allow-Headers": "Content-Type, Accept",
 };
 
+function withoutTrailingSlashes(value: string): string {
+  let end = value.length;
+  while (end > 0 && value[end - 1] === "/") end--;
+  return value.slice(0, end);
+}
+
 function json(body: unknown, status = 200, headers: Record<string, string> = {}): Response {
   return new Response(typeof body === "string" ? body : `${JSON.stringify(body, null, 2)}\n`, {
     status,
@@ -29,7 +35,7 @@ function normalizePath(pathname: string): string {
   let p = pathname;
   if (p === "/cnml" || p.startsWith("/cnml/")) p = p.slice("/cnml".length) || "/";
   if (p === "/api" || p.startsWith("/api/")) p = p.slice("/api".length) || "/";
-  return p.replace(/\/+$/, "") || "/";
+  return withoutTrailingSlashes(p) || "/";
 }
 
 function mapCertificateStatus(raw: unknown): "valid" | "revoked" | "expired" | "unknown" {
@@ -41,7 +47,7 @@ function mapCertificateStatus(raw: unknown): "valid" | "revoked" | "expired" | "
 }
 
 async function proxyStatic(env: Env, path: string): Promise<Response> {
-  const base = (env.PUBLIC_ORIGIN ?? "https://www.oimlsmart.org/cnml").replace(/\/+$/, "");
+  const base = withoutTrailingSlashes(env.PUBLIC_ORIGIN ?? "https://www.oimlsmart.org/cnml");
   try {
     const upstream = await fetch(`${base}${path}`, { headers: { accept: "application/json" } });
     if (!upstream.ok) return error(upstream.status === 404 ? 404 : 502, "upstream_error", `Static upstream returned HTTP ${upstream.status}`);
@@ -107,7 +113,7 @@ async function handleStatus(env: Env, id: string): Promise<Response> {
   } catch {
     // Fall through to the certificates API.
   }
-  const api = (env.CERTIFICATES_API ?? "https://certificates.oimlsmart.org").replace(/\/+$/, "");
+  const api = withoutTrailingSlashes(env.CERTIFICATES_API ?? "https://certificates.oimlsmart.org");
   try {
     const res = await fetch(`${api}/v1/certificates/${encodeURIComponent(id)}`, { headers: { accept: "application/json" } });
     if (res.ok) {
@@ -148,7 +154,7 @@ async function handleStatus(env: Env, id: string): Promise<Response> {
 
 async function handleTransparency(env: Env, path: string): Promise<Response> {
   if (path === "/transparency" || path === "/transparency/") {
-    const base = (env.PUBLIC_ORIGIN ?? "https://www.oimlsmart.org/cnml").replace(/\/+$/, "");
+    const base = withoutTrailingSlashes(env.PUBLIC_ORIGIN ?? "https://www.oimlsmart.org/cnml");
     try {
       const [manifestRes, logRes, logBRes, mirrorRes] = await Promise.all([
         fetch(`${base}/transparency/manifest.json`),
