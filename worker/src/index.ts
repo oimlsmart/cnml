@@ -65,7 +65,7 @@ async function proxyStatic(env: Env, path: string): Promise<Response> {
 }
 
 async function handlePassport(env: Env, id: string): Promise<Response> {
-  if (!id || id.includes("/")) return error(400, "invalid_id", "Invalid certificate identifier");
+  if (!id || /[\x00-\x1f]/.test(id)) return error(400, "invalid_id", "Invalid certificate identifier");
   let raw: string | null = null;
   try {
     raw = await env.CNML_CERT_INDEX.get(`cert:${id}`);
@@ -97,7 +97,7 @@ async function handlePassport(env: Env, id: string): Promise<Response> {
 }
 
 async function handleStatus(env: Env, id: string): Promise<Response> {
-  if (!id || id.includes("/")) return error(400, "invalid_id", "Invalid certificate identifier");
+  if (!id || /[\x00-\x1f]/.test(id)) return error(400, "invalid_id", "Invalid certificate identifier");
   try {
     const kvStatus = await env.CNML_CERT_INDEX.get(`status:${id}`);
     if (kvStatus) {

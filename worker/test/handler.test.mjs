@@ -82,3 +82,13 @@ test("trust discovery files proxy from the static origin", async () => {
   assert.deepEqual(await res.json(), { keys: [] });
   globalThis.fetch = originalFetch;
 });
+
+test("status accepts encoded certificate numbers containing slashes", async () => {
+  stubFetch(() => new Response(JSON.stringify({ certificate: { id: 2689, num: "R049/2006-GB1-2009.01 Rev. 2", status: "Valid" } }), { status: 200, headers: { "content-type": "application/json" } }));
+  const res = await req("/cnml/api/status/R049%2F2006-GB1-2009.01%20Rev.%202.json");
+  assert.equal(res.status, 200);
+  const body = await res.json();
+  assert.equal(body.status, "valid");
+  assert.equal(body.certificate.number, "R049/2006-GB1-2009.01 Rev. 2");
+  globalThis.fetch = originalFetch;
+});
