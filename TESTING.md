@@ -134,14 +134,14 @@ Adding a check = new file in `checks/` + one line in the `CHECKS` array.
 
 ## Deployment
 
-### GitHub Pages (automatic on push to main)
+### Cloudflare Pages (automatic on push to main)
 
 ```bash
 git push origin main
 ```
 
-The workflow builds the site and deploys to:
-- `https://oimlsmart.github.io/digital-certificates/` — public site
+The `deploy-cloudflare.yml` workflow builds the site and publishes it to the `cnml` Cloudflare Pages project:
+- `https://www.oimlsmart.org/cnml/` — public site
 
 ### Audience-specific builds
 
